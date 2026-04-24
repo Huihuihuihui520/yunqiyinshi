@@ -1,26 +1,132 @@
-@import "tailwindcss";
+/* ===== 全局字体 ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===== 基础重置 ===== */
+@layer base {
+  html {
+    @apply antialiased;
+    font-family: var(--font-sans);
+    /* 移动端滚动优化 */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-cream-100 text-gray-800;
+    /* 防止 iOS 双击缩放 */
+    touch-action: manipulation;
+  }
+
+  /* PWA standalone 模式安全区 */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== 组件层 ===== */
+@layer components {
+  /* 风险徽章 */
+  .badge-red {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-danger-100 text-danger-700 border border-danger-200;
+  }
+  .badge-yellow {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-caution-100 text-caution-700 border border-caution-200;
+  }
+  .badge-green {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-safe-100 text-safe-700 border border-safe-200;
+  }
+
+  /* 卡片样式 */
+  .card {
+    @apply bg-white rounded-2xl shadow-card p-4 transition-shadow duration-200;
+  }
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* 主按钮 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           bg-primary-500 text-white font-semibold text-sm
+           shadow-float hover:bg-primary-600 active:scale-95
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* 幽灵按钮 */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           border border-gray-200 bg-white text-gray-700 font-medium text-sm
+           hover:bg-gray-50 active:scale-95 transition-all duration-150;
+  }
+
+  /* 输入框 */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
+           text-gray-800 text-sm placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400
+           transition-all duration-150;
+  }
+
+  /* 底部导航激活项 */
+  .nav-item {
+    @apply flex flex-col items-center gap-0.5 py-2 px-3 rounded-xl
+           text-gray-400 text-xs font-medium transition-all duration-150;
+  }
+  .nav-item.active {
+    @apply text-primary-500 bg-primary-50;
+  }
+
+  /* 阶段标签 */
+  .stage-chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium
+           border transition-all duration-150 cursor-pointer;
+  }
+  .stage-chip.selected {
+    @apply bg-primary-500 text-white border-primary-500;
+  }
+  .stage-chip:not(.selected) {
+    @apply bg-white text-gray-600 border-gray-200 hover:border-primary-300;
+  }
+}
+
+/* ===== 工具层 ===== */
+@layer utilities {
+  /* 文字截断 */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 毛玻璃效果 */
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* 打字机光标 */
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    from, to { opacity: 1; }
+    50%       { opacity: 0; }
+  }
 }
